@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delete Article{% endblock %}
+{% block content %}
+<h1>Delete Article</h1>
+<p>Rostdan ham o‘chirmoqchimisiz?</p>
+<p><b>{{ article.title }}</b></p>
+<form method="post">
+ {% csrf_token %}
+ <button type="submit">Ha, o‘chirish</button>
+</form>
+<p><a href="{% url 'article_detail' article.slug %}">Yo‘q, orqaga</a></p>
+{% endblock %}

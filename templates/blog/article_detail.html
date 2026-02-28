@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+<!--  -->
+{% load static %}
+<!--  -->
+{% block title %}{{ article.title }}{% endblock %}
+<!--  -->
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col border bg-light rounded p-4 m-5">
+      <h1 class="text-center">{{ article.title }}</h1>
+
+      <div class="row">
+        <div class="col article-detail-col">
+          <span class="badge text-bg-secondary views"> <i class="bi bi-eye-fill"></i> {{ article.views }}</span>
+          {% if article.image %}
+          <img
+            class="w-100"
+            src="{{ article.image.url }}"
+            alt=""
+          />
+          {% else %}
+                    <img
+            class="w-100"
+            src="{% static 'images/picture.png' %}"
+            alt=""
+          />
+          {% endif %}
+          {% if user.is_authenticated %}
+<div class="comment-form">
+  <!-- <h3 class="text-center">Leave your comments</h3> -->
+   <form action="{% url 'add_comment' article.slug %}" method="post">
+   {% csrf_token %}
+   {{ form.as_p }}
+   <button class="btn btn-secondary" type="submit">Yuborish</button>
+ </form>
+</div>
+{% else %}
+ <p>Comment yozish uchun login qiling.</p>
+{% endif %}
+        </div>
+        <div class="col">
+          <div class="container p-2 bg-white rounded border">
+            <p>{{ article.content }}</p>
+            {% if article.author %}
+            <span class="badge text-bg-secondary"
+              >{{ article.author.username }}</span
+            >
+            {% endif %}
+            <span class="badge text-bg-secondary"
+              >{{ article.created_at }}</span
+            >
+          </div>
+
+          <div class="text-center">
+            <p>
+              <a class="btn btn-secondary my-3" href="{% url 'article_list' %}"
+                >Orqaga</a
+              >
+                {% if user.is_authenticated and article.author == user %}
+                <p>
+                  <a class="btn btn-warning" href="{% url 'article_edit' article.slug %}">Edit</a> |
+                  <a class="btn btn-danger" href="{% url 'article_delete' article.slug %}">Delete</a>
+                </p>
+                {% endif %}
+
+
+            </p>
+          </div>
+          <div class="text-center">
+            <div class="like-dislike border rounded p-3 bg-white">
+              {% if user.is_authenticated %}
+            <div class="row">
+              <div class="col">
+                <form action="{% url 'article_like' article.slug %}" method="post">
+   {% csrf_token %}
+   <button type="submit" {% if is_liked %} class="btn btn-success" {% else %} class="btn btn-white" {% endif %}>
+     {{ likes }}{% if is_liked %} <i class="bi bi-hand-thumbs-up-fill"></i> {% else %} <i class="bi bi-hand-thumbs-up"></i> {% endif %}
+   </button> </form>
+
+              </div>
+              <div class="col"> <form action="{% url 'article_dislike' article.slug %}" method="post">
+   {% csrf_token %}
+   <button type="submit" {% if is_disliked %} class="btn btn-danger" {% else %} class="btn btn-white" {% endif %}>
+     {{ dislikes }}{% if is_disliked %} <i class="bi bi-hand-thumbs-down-fill"></i> {% else %} <i class="bi bi-hand-thumbs-down"></i> {% endif %}
+   </button></form></div>
+            </div>
+{% else %}
+<p>Like/Dislike uchun login qiling.</p>
+{% endif %}
+
+            </div>
+
+<div class="comments ">
+  {% if article.comments.all %}
+   {% for c in article.comments.all %}
+       <div class="comment-text text-start my-2">
+        <div class="head-comment">
+          <b>{{ c.user.username }}</b>
+        <i style="font-weight: 100;" class="badge text-bg-light">{{ c.created_at }}</i>
+        </div>
+       <p>
+        {{ c.text }}
+       </p>
+       
+       </div>
+   {% endfor %}
+{% else %}
+ <p>Hali comment yo‘q.</p>
+{% endif %}
+</div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

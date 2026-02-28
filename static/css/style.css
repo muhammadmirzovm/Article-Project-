@@ -1,0 +1,21 @@
+.article-detail-col img{
+    top: 20px;
+}
+
+.my-signup ul li , .helptext{
+    display: none;
+}
+
+.comment-form li{
+    display: none;
+}
+
+.article-detail-col{
+    position: relative;
+}
+
+.article-detail-col .views{
+    position: absolute;
+    top: 5px;
+    left: 15px;
+}
